@@ -1,0 +1,15 @@
+<% const _keys = _.get(arguments[0], 'attr.keys', '').split(',') %>
+<% const _data = _.get(arguments[0], _.get(arguments[0], 'attr.data', ''), []) %>
+<c:card>
+  <c:card-header t:content="<%= attr.title %>" />
+  <c:list type="group" x-show="tab === 'fleet'">
+    <% for (const key of _keys) { %>
+    <c:list-item>
+      <c:div flex="justify-content:between">
+        <c:span><%= _t('field.' + key) %></c:span>
+        <c:span><%= _.get(_data, `_fmt.${key}`, _data[key]) %></c:span>
+      </c:div>
+    </c:list-item>
+    <% } %>
+  </c:list>
+</c:card>

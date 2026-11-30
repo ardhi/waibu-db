@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-11-30
+
+- [2.40.0] Add new partial `media-gallery.html`
+- [2.40.0] Add new partial `props.html`
+- [2.40.0] Add new partial `back-2-prev-page.html`
+- [2.40.0] Add new widget `<c:wdb-back />`
+- [2.40.0] All crud methods now correctly return `data._attachments` if requested
+- [2.40.0] Bug fix in `getRecord()`
+
 ## 2026-11-28
 
 - [2.39.1] Bug fix in echarts label color

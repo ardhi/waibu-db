@@ -1,0 +1,26 @@
+<% const _data = _.get(arguments[0], _.get(arguments[0], 'attr.data', 'form._attachments'), []) %>
+<% const _col = _.get(arguments[0], 'attr.col', '6-md 4-lg') %>
+<% if (_data.length === 0) { %>
+<c:card>
+  <c:card-body>
+    <c:alert color="warning" t:content="noMediaAvailable" margin="bottom-0" />
+  </c:card-body>
+</c:card>
+<% } else { %>
+<c:grid-row>
+  <% for (const d of _data) { %>
+  <c:grid-col col="<%= _col %>">
+    <c:card dim="height:100">
+      <c:div dim="height:100" flex="align-items:center justify-content:center" padding="all-2">
+        <% const mimeType = d.mimeType ?? '' %>
+        <% if (mimeType.startsWith('image/')) { %>
+        <c:media responsive src="<%= d.url %>?thumbnail=l" popup-src="<%= d.url %>" />
+        <% } else { %>
+        <c:media ratio="4x3" src="<%= d.url %>" no-controls popup-src popup-auto-play />
+        <% } %>
+      </c:div>
+    </c:card>
+  </c:grid-col>
+  <% } %>
+</c:grid-row>
+<% } %>
