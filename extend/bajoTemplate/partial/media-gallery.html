@@ -14,11 +14,15 @@
       <c:div dim="height:100" flex="align-items:center justify-content:center" padding="all-2">
         <% const mimeType = d.mimeType ?? '' %>
         <% if (mimeType.startsWith('image/')) { %>
-        <c:media responsive src="<%= d.url %>?thumbnail=l" popup-src="<%= d.url %>" />
+        <c:img responsive src="<%= d.url %>?thumbnail=l" popup-src="<%= d.url %>" />
         <% } else { %>
-        <c:media ratio="4x3" src="<%= d.url %>" no-controls popup-src popup-auto-play />
+        <c:media ratio="4x3" src="<%= d.url %>" popup no-controls />
         <% } %>
       </c:div>
+      <c:card-footer style="font-size:smaller;" padding="all:2 all:4-md y:2-md">
+        <c:div content="<%= _.last(d.url.split('/')).split('?')[0].split('#')[0] %>" />
+        <c:div content="<%= d._fmt.stats.size %>" />
+      </c:card-footer>
     </c:card>
   </c:grid-col>
   <% } %>

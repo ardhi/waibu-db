@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-02
+
+- [2.40.1] Bug fix in `media-gallery.html` partial
+- [2.40.1] Bug fix in `util.js`
+
 ## 2026-11-30
 
 - [2.40.0] Add new partial `media-gallery.html`
