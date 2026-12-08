@@ -2,10 +2,11 @@
 
 ## 2026-12-08
 
+- [2.41.2] Bug fix in `util.prepCrud()`
+- [2.41.1] Bug fix in `helper.addOnsHandler()`
 - [2.41.0] Update on `echarts-bar` and `echarts-pie` widgets
 - [2.41.0] Add `buildRemotePieCfg()` function
 - [2.41.0] Add `buildRemoteBarCfg()` function
-- [2.41.1] Bug fix in `helper.addOnsHandler()`
 
 ## 2026-12-02
 
