@@ -16,7 +16,6 @@ async function echartsPie () {
           label: {
             textBorderWidth: 0,
             textBorderColor: 'transparent'
-            // color: 'inherit'
           },
           data: []
         }]

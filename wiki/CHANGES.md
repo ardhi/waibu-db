@@ -5,6 +5,7 @@
 - [2.41.0] Update on `echarts-bar` and `echarts-pie` widgets
 - [2.41.0] Add `buildRemotePieCfg()` function
 - [2.41.0] Add `buildRemoteBarCfg()` function
+- [2.41.1] Bug fix in `helper.addOnsHandler()`
 
 ## 2026-12-02
 
