@@ -45,7 +45,10 @@ async function echartsBar () {
           this.chart.showLoading('default', { text: '' })
           const remote = params.remote ?? ${jsonStringify(remote, true)}
           const agg = remote.filter.aggregate ?? 'count'
-          const recs = await wmpa.fetchApi(remote.url, { fetching: false }, remote.filter)
+          const keyName = remote.key.name ?? remote.filter.group
+          const keyValue = remote.key.value ?? keyName + _.upperFirst(agg)
+          const recs = await wmpa.fetchApi(remote.url, { fetching: false, headers: { 'X-Fmt': 'true' } }, remote.filter)
+          const data = recs.map(r => ({ name: _.get(r, '_fmt.' + keyName) ?? r[keyName], value: r[keyValue], fvalue: _.get(r, '_fmt.' + keyValue) }))
           this.chart.hideLoading()
           let smooth = false
           let style = params.style ?? '${style}'
@@ -54,8 +57,8 @@ async function echartsBar () {
             style = 'line'
           }
           this.option = params.option ?? {
-            xAxis: { data: _.map(recs, remote.key.name) },
-            series: [{ type: style, smooth, data: _.map(recs, remote.key.value ?? agg ) }]
+            xAxis: { data: _.map(data, 'name') },
+            series: [{ type: style, smooth, data: _.map(data, 'value') }]
           }
           _.set(this.option, 'xAxis.axisLabel.color', textColor, _.get(this.option, 'xAxis.axisLabel.color'))
           _.set(this.option, 'yAxis.axisLabel.color', textColor, _.get(this.option, 'yAxis.axisLabel.color'))

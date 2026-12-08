@@ -209,6 +209,42 @@ async function factory (pkgName) {
       }
       return await this.findAllRecord({ model, req, options })
     }
+
+    buildRemotePieCfg = (options = {}) => {
+      const { field, prefix, query } = options
+      const { routePath } = this.app.waibu
+      const { base64JsonEncode } = this.app.waibu
+      return base64JsonEncode({
+        url: routePath(`${prefix}/stat/aggregate`),
+        filter: { group: field, field, query },
+        key: {
+          name: field,
+          value: 'count'
+        }
+      })
+    }
+
+    buildRemoteBarCfg = (options = {}) => {
+      const { type, field, prefix, query } = options
+      const { base64JsonEncode } = this.app.waibu
+      const { routePath } = this.app.waibu
+      const remote = {
+        url: routePath(`${prefix}/stat/histogram`),
+        filter: {
+          sort: `${field}:-1`,
+          limit: 31,
+          group: field,
+          query,
+          type,
+          field
+        },
+        key: {
+          name: 'date',
+          value: 'count'
+        }
+      }
+      return base64JsonEncode(remote)
+    }
   }
 
   return WaibuDb

@@ -1,7 +1,7 @@
 <% const _keys = _.get(arguments[0], 'attr.keys', '').split(',') %>
 <% const _data = _.get(arguments[0], _.get(arguments[0], 'attr.data', ''), []) %>
 <c:card>
-  <c:card-header t:content="<%= attr.title %>" />
+  <c:card-header tag="h6" t:content="<%= attr.title %>" />
   <c:list type="group" x-show="tab === 'fleet'">
     <% for (const key of _keys) { %>
     <c:list-item>

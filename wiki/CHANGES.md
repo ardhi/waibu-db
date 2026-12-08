@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-08
+
+- [2.41.0] Update on `echarts-bar` and `echarts-pie` widgets
+- [2.41.0] Add `buildRemotePieCfg()` function
+- [2.41.0] Add `buildRemoteBarCfg()` function
+
 ## 2026-12-02
 
 - [2.40.1] Bug fix in `media-gallery.html` partial

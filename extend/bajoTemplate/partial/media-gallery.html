@@ -1,5 +1,11 @@
 <% const _data = _.get(arguments[0], _.get(arguments[0], 'attr.data', 'form._attachments'), []) %>
 <% const _col = _.get(arguments[0], 'attr.col', '6-md 4-lg') %>
+<% const _title = _.get(arguments[0], 'attr.title') %>
+<% if (_title) { %>
+<c:card margin="bottom:2">
+  <c:card-header tag="h6" t:content="<%= _title %>" border="side:all width:0"/>
+</c:card>
+<% } %>
 <% if (_data.length === 0) { %>
 <c:card>
   <c:card-body>
@@ -16,12 +22,14 @@
         <% if (mimeType.startsWith('image/')) { %>
         <c:img responsive src="<%= d.url %>?thumbnail=l" popup-src="<%= d.url %>" />
         <% } else { %>
-        <c:media ratio="4x3" src="<%= d.url %>" popup no-controls />
+        <c:media ratio="4x3" src="<%= d.url %>" popup no-controls title-padding="x:3 y:2"/>
         <% } %>
       </c:div>
       <c:card-footer style="font-size:smaller;" padding="all:2 all:4-md y:2-md">
         <c:div content="<%= _.last(d.url.split('/')).split('?')[0].split('#')[0] %>" />
+        <% if (d._fmt && d._fmt.stats) { %>
         <c:div content="<%= d._fmt.stats.size %>" />
+        <% } %>
       </c:card-footer>
     </c:card>
   </c:grid-col>
