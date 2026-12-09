@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-09
+
+- [2.41.3] Bug fix in `media-gallery.html` partial
+
 ## 2026-12-08
 
 - [2.41.2] Bug fix in `util.prepCrud()`

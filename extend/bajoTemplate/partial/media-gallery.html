@@ -22,7 +22,7 @@
         <% if (mimeType.startsWith('image/')) { %>
         <c:img responsive src="<%= d.url %>?thumbnail=l" popup-src="<%= d.url %>" />
         <% } else { %>
-        <c:media ratio="4x3" src="<%= d.url %>" popup no-controls title-padding="x:3 y:2"/>
+        <c:media auto-play ratio="4x3" src="<%= d.url %>" popup no-controls title-padding="x:3 y:2"/>
         <% } %>
       </c:div>
       <c:card-footer style="font-size:smaller;" padding="all:2 all:4-md y:2-md">
