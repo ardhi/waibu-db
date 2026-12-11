@@ -80,6 +80,7 @@ async function form () {
       const xData = get(this.schema, 'view.x.data', '')
       this.params.attr['x-data'] = isEmpty(xData) ? '' : `{ ${xData} }`
       this.params.attr['x-init'] = get(this.schema, 'view.x.init', '')
+      this.params.html = await this.component.buildSentence(`<c:grid-row>${this.params.html}</c:grid-row>`)
 
       this.params.tag = this.params.attr.tag ?? 'form'
     }

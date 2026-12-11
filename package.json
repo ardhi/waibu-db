@@ -1,6 +1,6 @@
 {
   "name": "waibu-db",
-  "version": "2.41.3",
+  "version": "2.41.4",
   "description": "DB Helper",
   "main": "index.js",
   "scripts": {

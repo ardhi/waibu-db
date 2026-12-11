@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-11
+
+- [2.41.4] Bug fix in `form` widget
+
 ## 2026-12-09
 
 - [2.41.3] Bug fix in `media-gallery.html` partial
