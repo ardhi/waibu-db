@@ -4,11 +4,13 @@
   </c:grid-col>
 <% } else { %>
   <% for (const att of attachments) { %>
+  <% let _link = "<a href='" + att.url + "' target='_blank'>" + att.fileName + '</a>' %>
+  <% if ((att.mimeType ?? '').startsWith('image/') || (att.mimeType ?? '').startsWith('video/')) _link = "<c:media link-only src='" + att.url + "' popup />" %>
   <c:grid-col col="4-lg 6-md">
     <% if (attr.readonly) { %>
-    <a href="<%= decodeURI(att.url) %>" target="_blank"><%= att.fileName %></a>
+    <%= _link %>
     <% } else { %>
-    <c:form-check x-model="selected" value="<%= att.fullPath %>" label="<a href='<%= att.url %>' target='_blank'><%= att.fileName %></a>" />
+    <c:form-check x-model="selected" value="<%= att.fullPath %>" label="<%= _link %>" />
     <% } %>
   </c:grid-col>
   <% } %>

@@ -1,29 +1,31 @@
-<c:grid-row>
-  <c:grid-col col="6-lg">
-    <% if (!_getSetting('waibuDb:/control/wdbBtnBack/disabled')) { %>
-    <c:wdb-btn-back href="<%= _getSetting('waibuDb:/control/wdbBtnBack/href', 'undefined') %>"/>
-    <% } %>
-    <c:btn-group margin="start-1">
-      <% if (!_getSetting('waibuDb:/control/wdbBtnDetails/disabled')) { %>
-      <c:wdb-btn-details href="<%= _getSetting('waibuDb:/control/wdbBtnDetails/href', 'undefined') %>" />
+<c:grid-col col="12">
+  <c:grid-row margin="x:2 top:0 top:2-lg">
+    <c:grid-col col="6-lg">
+      <% if (!_getSetting('waibuDb:/control/wdbBtnBack/disabled')) { %>
+      <c:wdb-btn-back href="<%= _getSetting('waibuDb:/control/wdbBtnBack/href', 'undefined') %>"/>
       <% } %>
-      <% if (!_getSetting('waibuDb:/control/wdbBtnClone/disabled')) { %>
-      <c:wdb-btn-clone href="<%= _getSetting('waibuDb:/control/wdbBtnClone/href', 'undefined') %>" />
+      <c:btn-group margin="start-1">
+        <% if (!_getSetting('waibuDb:/control/wdbBtnDetails/disabled')) { %>
+        <c:wdb-btn-details href="<%= _getSetting('waibuDb:/control/wdbBtnDetails/href', 'undefined') %>" />
+        <% } %>
+        <% if (!_getSetting('waibuDb:/control/wdbBtnClone/disabled')) { %>
+        <c:wdb-btn-clone href="<%= _getSetting('waibuDb:/control/wdbBtnClone/href', 'undefined') %>" />
+        <% } %>
+        <% if (!_getSetting('waibuDb:/control/wdbBtnExport/disabled')) { %>
+        <c:wdb-btn-export selector="#main-form" handler="edit" launch-on-end no-save />
+        <% } %>
+      </c:btn-group>
+    </c:grid-col>
+    <c:grid-col col="6-lg" flex="justify-content:end-lg align-items:center">
+      <% if (!_getSetting('waibuDb:/control/wdbBtnDelete/disabled')) { %>
+      <c:wdb-btn-delete href="<%= _getSetting('waibuDb:/control/wdbBtnDelete/href', 'undefined') %>"  <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
       <% } %>
-      <% if (!_getSetting('waibuDb:/control/wdbBtnExport/disabled')) { %>
-      <c:wdb-btn-export selector="#main-form" handler="edit" launch-on-end no-save />
+      <% if (!_getSetting('waibuDb:/control/wdbBtnReset/disabled')) { %>
+      <c:btn type="reset" color="secondary" t:content="reset" margin="start-2" <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
       <% } %>
-    </c:btn-group>
-  </c:grid-col>
-  <c:grid-col col="6-lg" flex="justify-content:end-lg align-items:center">
-    <% if (!_getSetting('waibuDb:/control/wdbBtnDelete/disabled')) { %>
-    <c:wdb-btn-delete href="<%= _getSetting('waibuDb:/control/wdbBtnDelete/href', 'undefined') %>"  <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
-    <% } %>
-    <% if (!_getSetting('waibuDb:/control/wdbBtnReset/disabled')) { %>
-    <c:btn type="reset" color="secondary" t:content="reset" margin="start-2" <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
-    <% } %>
-    <% if (!_getSetting('waibuDb:/control/wdbBtnSubmit/disabled')) { %>
-    <c:btn type="submit" color="primary" t:content="submit" margin="start-2" <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
-    <% } %>
-  </c:grid-col>
-</c:grid-row>
+      <% if (!_getSetting('waibuDb:/control/wdbBtnSubmit/disabled')) { %>
+      <c:btn type="submit" color="primary" t:content="submit" margin="start-2" <%= !_meta.routeOpts.xSite && _.get(form, '_immutable.0') === '*' ? 'disabled' : '' %>/>
+      <% } %>
+    </c:grid-col>
+  </c:grid-row>
+</c:grid-col>

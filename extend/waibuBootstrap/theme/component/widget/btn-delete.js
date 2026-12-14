@@ -29,8 +29,13 @@ async function btnDelete () {
         this.params.attr['@on-selection.window'] = `
         const el = document.getElementById('${this.params.attr.id}')
         selected = $event.detail
-        if (selected.length > 0) el.classList.remove('disabled')
-        else el.classList.add('disabled')
+        if (selected.length > 0) {
+          el.removeAttribute('disabled')
+          el.classList.remove('disabled')
+        } else {
+          el.setAttribute('disabled', '')
+          el.classList.add('disabled')
+        }
       `
       } else {
         this.params.attr['x-data'] = `{

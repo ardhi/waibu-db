@@ -41,8 +41,13 @@ async function btnEdit () {
             const elId = '${this.params.attr.id}'
             for (const id of [elId, elId + '-split']) {
               const el = document.getElementById(id)
-              if ($event.detail.length === 1) el.classList.remove('disabled')
-              else el.classList.add('disabled')
+              if ($event.detail.length === 1) {
+                el.classList.remove('disabled')
+                el.removeAttribute('disabled')
+              } else {
+                el.classList.add('disabled')
+                el.setAttribute('disabled', '')
+              }
               const href = path + '&id=' + recId
               if (id.slice(-6) === '-split') {
                 const selector = '#' + id.replace('-split', '-menu') + ' a.dropdown-item'

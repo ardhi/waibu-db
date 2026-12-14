@@ -1,4 +1,4 @@
-<c:fieldset id="attachment" t:legend="attachment" grid-gutter="3"
+<c:fieldset id="attachment" t:legend="attachment"
   x-data="{
     selected: [],
     checkAll (check = true) {
@@ -26,11 +26,11 @@
   <input x-ref="action" type="hidden" name="_action" />
   <input x-ref="value" type="hidden" name="_value" />
   <c:grid-col col="12">
-    <c:grid-row gutter="3">
-      <c:grid-col col="8-md 12-sm">
+    <c:grid-row>
+      <c:grid-col col="8-lg 12-md">
         <c:form-file name="file" multiple no-label <%= _.isString(schema.view.attachment) ? ('accept="' + schema.view.attachment + '"') : '' %> />
       </c:grid-col>
-      <c:grid-col col="4-md 12-sm" flex="align-items:center">
+      <c:grid-col col="4-lg 12-md" flex="align-items:center">
         <c:btn-group margin="end-2">
           <c:btn size="sm" color="secondary-outline" t:content="checkAll" @click="checkAll()"/>
           <c:btn size="sm" color="secondary-outline" t:content="uncheckAll" @click="checkAll(false)"/>

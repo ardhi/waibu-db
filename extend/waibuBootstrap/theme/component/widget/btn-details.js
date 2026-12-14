@@ -26,8 +26,13 @@ async function btnDetails () {
         }`
         this.params.attr['@on-selection.window'] = `
           const recId = $event.detail[0] ?? ''
-          if ($event.detail.length === 1) $refs.details.classList.remove('disabled')
-          else $refs.details.classList.add('disabled')
+          if ($event.detail.length === 1) {
+            $refs.details.classList.remove('disabled')
+            $refs.details.removeAttribute('disabled')
+          } else {
+            $refs.details.setAttribute('disabled', '')
+            $refs.details.classList.add('disabled')
+          }
           $refs.details.href = path + '&id=' + recId
         `
       } else {
