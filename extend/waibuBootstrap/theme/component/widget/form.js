@@ -37,7 +37,7 @@ async function form () {
           if (['dobo:image'].includes(prop.feature)) continue
           const attr = {
             'x-ref': widget.name,
-            labelFloating: true,
+            labelFloating: req.getSetting('waibuBootstrap:widget.formInput.labelFloating'),
             name: widget.name
           }
           if (xModels.includes(widget.name)) attr['x-model'] = widget.name

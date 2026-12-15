@@ -136,7 +136,7 @@ async function btnExport () {
               </c:fieldset />
             </c:grid-col>
           </c:grid-row>
-          <c:div flex="justify-content:end" margin="top-3">
+          <c:div flex="justify-content:end" margin="top:3">
             <c:btn color="secondary" t:content="close" dismiss />
             <c:btn color="primary" t:content="submit" margin="start-2" @click="await submit()" />
           </c:div>

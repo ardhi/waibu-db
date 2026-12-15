@@ -22,7 +22,7 @@ async function btnDelete () {
         this.params.attr['x-data'] = `{
           selected: [],
           remove (modalId, ids) {
-            ids = JSON.parse(wmpa.fromBase64(ids)).join(',')
+            ids = wmpa.fromBase64(ids).join(',')
             wmpa.postForm({ ids }, '${this.component.buildUrl({ base: 'delete' })}')
           }
         }`
@@ -41,7 +41,7 @@ async function btnDelete () {
         this.params.attr['x-data'] = `{
           selected: ['${req.query.id}'],
           remove (modalId, ids) {
-            ids = JSON.parse(wmpa.fromBase64(ids)).join(',')
+            ids = wmpa.fromBase64(ids).join(',')
             wmpa.postForm({ ids }, '${this.component.buildUrl({ base: 'delete', exclude: ['id', 'page'] })}')
           }
         }`

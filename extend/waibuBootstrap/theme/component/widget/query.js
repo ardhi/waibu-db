@@ -125,7 +125,7 @@ async function query () {
             </c:grid-col>
             ${columns.join('\n')}
           </c:grid-row>
-          <c:div flex="justify-content:end" margin="top-3">
+          <c:div flex="justify-content:end" margin="top:3">
             <c:btn color="secondary" t:content="close" dismiss="${container}" />
             ${applyBtn}
             <c:btn color="primary" t:content="submitQuery" margin="start-2" @click="submit(true)" />
