@@ -49,7 +49,7 @@ async function recsInfo () {
         }
         const attr = group.dropdown
         attr.content = limit + ''
-        attr.triggerColor = attr.triggerColor ?? 'secondary-outline'
+        attr.triggerColor = attr.triggerColor ?? 'secondary'
         html.push(await this.component.buildTag({ tag: 'dropdown', attr, html: items.join('\n') }))
         html.push(' ', req.t('recsPerPage'))
       }

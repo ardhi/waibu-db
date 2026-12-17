@@ -1,5 +1,15 @@
-<!-- include waibuDb.partial:/crud/_list-btns.html -->
-<c:wdb-data-table id="main-table" border body-divider strip responsive margin="top:3"/>
-<!-- include waibuDb.partial:/crud/_list-footer.html -->
+<c:grid-row>
+  <c:grid-col col="12">
+    <!-- include waibuDb.partial:/crud/_list-btns.html -->
+  </c:grid-col>
+  <c:grid-col col="12">
+    <c:card padding="bottom-2">
+      <c:wdb-data-table id="main-table" body-divider strip rounded/>
+    </c:card>
+  </c:grid-col>
+  <c:grid-col col="12">
+    <!-- include waibuDb.partial:/crud/_list-footer.html -->
+  </c:grid-col>
+</c:grid-row>
 <!-- include waibuDb.partial:/crud/_addons.html -->
 <!-- include waibuDb.partial:/crud/_list-warnings.html -->

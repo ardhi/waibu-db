@@ -19,7 +19,7 @@ async function btnColumns () {
       let fields = without(get(this, `component.locals._meta.query.${qsKey.fields}`, '').split(','), '')
       if (isEmpty(fields)) fields = without(schema.view.fields, 'id')
       const items = []
-      this.params.attr.color = this.params.attr.color ?? 'secondary-outline'
+      this.params.attr.color = this.params.attr.color ?? 'secondary'
       if (isEmpty(this.params.attr.content)) this.params.attr.content = req.t('columns')
       for (const f of schema.view.fields) {
         // if (allFields.length > 0 && !allFields.includes(f)) continue

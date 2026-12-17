@@ -15,7 +15,7 @@ async function btnDelete () {
         return
       }
       if (isEmpty(this.params.attr.content)) this.params.attr.content = req.t('delete')
-      this.params.attr.color = this.params.attr.color ?? 'danger-outline'
+      this.params.attr.color = this.params.attr.color ?? 'danger'
       this.params.attr.id = generateId('alpha')
       if (this.params.attr.onList) {
         this.params.attr.disabled = true

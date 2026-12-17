@@ -28,6 +28,7 @@ async function table () {
       const { get, omit, set, find, isEmpty, without, merge, intersection, isPlainObject } = this.app.lib._
       const { isSet } = this.app.lib.aneka
       const group = groupAttrs(this.params.attr, ['body', 'head', 'foot'])
+      this.params.noTag = true
       this.params.attr = group._
       const prettyUrl = this.params.attr.prettyUrl
 
@@ -38,13 +39,11 @@ async function table () {
       const allowed = await this.isActionAllowed('READ')
       if (!allowed) {
         const alert = '<c:alert color="error" t:content="accessDenied" margin="top-4 x-4"/>'
-        this.params.noTag = true
         this.params.html = await buildSentence(alert)
         return
       }
       if (count === 0 || data.length === 0) {
         const alert = '<c:alert color="warning" t:content="noRecordFound" margin="top-4 x-4"/>'
-        this.params.noTag = true
         this.params.html = await buildSentence(alert)
         return
       }
@@ -78,7 +77,6 @@ async function table () {
         if (selection) this.params.attr.hover = true
       } else if (!['single', 'multi'].includes(selection)) selection = false
 
-      this.params.noTag = true
       const html = []
       let items = []
       // head
@@ -238,7 +236,7 @@ async function table () {
       }
       this.params.attr['x-data'] = xData
       this.params.attr['x-init'] = xInit
-      this.params.attr.responsive = true
+      this.params.attr.responsive = this.params.attr.responsive ?? true
       this.params.html = await buildTag({ tag: 'table', attr: this.params.attr, html: html.join('\n') })
     }
   }

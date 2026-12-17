@@ -15,7 +15,7 @@ async function btnEdit () {
         return
       }
       if (isEmpty(this.params.attr.content)) this.params.attr.content = req.t('edit')
-      this.params.attr.color = this.params.attr.color ?? 'secondary-outline'
+      this.params.attr.color = this.params.attr.color ?? 'secondary'
       this.params.attr.id = generateId('alpha')
       if (!this.params.attr.href) this.params.attr.href = this.component.buildUrl({ base: 'edit', exclude: ['id'] })
       if (this.params.attr.onList) {

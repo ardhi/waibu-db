@@ -11,7 +11,7 @@ async function btnBack () {
       this.params.noTag = true
       if (isEmpty(this.params.attr.content)) this.params.attr.content = req.t('back')
       if (isEmpty(this.params.attr.icon)) this.params.attr.icon = 'arrowStart'
-      this.params.attr.color = this.params.attr.color ?? 'secondary-outline'
+      this.params.attr.color = this.params.attr.color ?? 'secondary'
       if (this.params.attr.history) this.params.attr.onclick = 'history.back()'
       else {
         this.params.attr.excludeQs = ['mode', 'id', ...attrToArray(this.params.attr.excludeQs ?? '')]

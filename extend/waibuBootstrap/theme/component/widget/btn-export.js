@@ -21,7 +21,7 @@ async function btnExport () {
         return
       }
       if (isEmpty(this.params.attr.trigger)) this.params.attr.trigger = req.t('export')
-      this.params.attr.triggerColor = this.params.attr.triggerColor ?? 'secondary-outline'
+      this.params.attr.triggerColor = this.params.attr.triggerColor ?? 'secondary'
       this.params.attr.title = req.t('dataExport')
       const html = await this.component.buildSentence(`
         <c:div x-data="{

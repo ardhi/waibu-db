@@ -54,7 +54,7 @@ async function query () {
         `
       }
       return `
-        <c:${container} trigger-color="secondary-outline" trigger-icon="${icon}" trigger-on-end t:title="queryBuilder" x-ref="query" x-data="{
+        <c:${container} trigger-color="secondary" trigger-icon="${icon}" trigger-on-end t:title="queryBuilder" x-ref="query" x-data="{
           fields: ${jsonStringify(fields, true)},
           builder: '',
           selected: [],
@@ -200,7 +200,7 @@ async function query () {
         if (!placeholder) placeholder = scanables.length > 0 ? req.t('queryHint%s', join(scanables, { separator: ', ', lastSeparator: 'or' })) : req.t('query')
         const submitBtn = `
           <c:form-input-addon>
-            <c:btn t:content="submit" @click="submit" @on-submit.window="submit()" />
+            <c:btn t:content="submit" @click="submit" @on-submit.window="submit()" color="secondary" />
           </c:form-input-addon>`
         this.params.html = await this.component.buildSentence(`
           <c:div x-data="{
