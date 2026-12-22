@@ -1,5 +1,5 @@
-<c:fieldset id="attachment" t:legend="attachment"
-  x-data="{
+<c:fieldset wrapper-id="attachment" t:legend="attachment"
+  wrapper-x-data="{
     selected: [],
     checkAll (check = true) {
       if (!check) {
@@ -20,7 +20,7 @@
       document.getElementById('main-form').submit()
     }
   }"
-  x-init="$watch('selected', val => toggleBtn())"
+  wrapper-x-init="$watch('selected', val => toggleBtn())"
   <%= schema.view.card === false ? '' : 'card' %>
 >
   <input x-ref="action" type="hidden" name="_action" />

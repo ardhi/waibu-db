@@ -1,0 +1,9 @@
+<c:wdb-form id="main-form" method="POST" enctype="multipart/form-data">
+  <% if (schema.view.attachment) { %>
+  <!-- include waibuDb.partial:/crud/_edit-attachment.html -->
+  <% } %>
+  <c:grid-col col="12">
+  <!-- include waibuDb.partial:/crud/_edit-btns.html -->
+  </c:grid-col>
+</c:wdb-form>
+<!-- include waibuDb.partial:/crud/_addons.html -->

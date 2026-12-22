@@ -16,7 +16,6 @@ async function form () {
         attr.value = get(this, `oldData.${attr.name}`, attr.dataValue)
       }
       return await this.component.buildTag({ tag: camelCase(widget.component), attr, addons: widget.addons, selfCosing: true, noEscape: true }, { prop, widget })
-      // return `<c:${widget.component} ${stringifyAttribs(attr)} />`
     }
 
     build = async () => {
@@ -29,7 +28,7 @@ async function form () {
       for (const l of this.schema.view.layout) {
         const fields = filter(l.fields, f => this.schema.view.fields.includes(f))
         if (fields.length === 0) continue
-        body.push(`<c:fieldset ${this.schema.view.card === false ? '' : 'card'} ${l.name[0] !== '_' ? ('t:legend="' + l.name + '"') : ''} grid-gutter="2">`)
+        body.push(`<c:fieldset ${this.schema.view.card === false ? '' : 'card'} ${l.name[0] !== '_' ? ('t:legend="' + l.name + '"') : ''}>`)
         for (const f of fields) {
           const widget = this.schema.view.widget[f]
           const prop = find(this.schema.properties, { name: f })
@@ -81,7 +80,7 @@ async function form () {
       this.params.attr['x-data'] = isEmpty(xData) ? '' : `{ ${xData} }`
       this.params.attr['x-init'] = get(this.schema, 'view.x.init', '')
       this.params.html = await this.component.buildSentence(`<c:grid-row>${this.params.html}</c:grid-row>`)
-
+      this.params.attr.noGrid = true
       this.params.tag = this.params.attr.tag ?? 'form'
     }
   }

@@ -13,7 +13,6 @@
     "alias": "wdb",
     "dependencies": [
       "dobo",
-      "waibu",
       "dobo-extra"
     ]
   },

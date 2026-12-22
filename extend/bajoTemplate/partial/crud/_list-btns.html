@@ -1,14 +1,14 @@
 <c:grid-row>
-  <c:grid-col col="5-lg">
+  <c:grid-col col="8-lg">
     <c:wdb-query mini />
-  </c:grid-col>
-  <c:grid-col col="7-lg" flex="justify-content:end-lg">
-    <c:btn-group margin="end-2">
+    <c:btn-group>
       <c:wdb-btn-add text="nowrap"/>
       <c:wdb-btn-details on-list text="nowrap"/>
       <c:wdb-btn-edit on-list menu-dir="end"/>
     </c:btn-group>
     <c:wdb-btn-delete on-list margin="end-2" />
+  </c:grid-col>
+  <c:grid-col col="4-lg" flex="justify-content:end-lg">
     <c:btn-group>
       <c:wdb-btn-export selector="#main-table" handler="list"/>
       <c:wdb-btn-columns menu-dir="end"/>
