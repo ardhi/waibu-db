@@ -62,6 +62,23 @@ async function echartsBar () {
           }
           _.set(this.option, 'xAxis.axisLabel.color', textColor, _.get(this.option, 'xAxis.axisLabel.color'))
           _.set(this.option, 'yAxis.axisLabel.color', textColor, _.get(this.option, 'yAxis.axisLabel.color'))
+        }`,
+        `async loadStatic (input, params = {}) {
+          const { keyName, keyValue } = params
+          const textColor = getComputedStyle(document.body).color
+          const data = input.map(r => ({ name: _.get(r, '_fmt.' + keyName) ?? r[keyName], value: r[keyValue], fvalue: _.get(r, '_fmt.' + keyValue) }))
+          let smooth = false
+          let style = params.style ?? '${style}'
+          if (style === 'lineSmooth') {
+            smooth = true
+            style = 'line'
+          }
+          this.option = params.option ?? {
+            xAxis: { data: _.map(data, 'name') },
+            series: [{ type: style, smooth, data: _.map(data, 'value') }]
+          }
+          _.set(this.option, 'xAxis.axisLabel.color', textColor, _.get(this.option, 'xAxis.axisLabel.color'))
+          _.set(this.option, 'yAxis.axisLabel.color', textColor, _.get(this.option, 'yAxis.axisLabel.color'))
         }`
       ]
       if (!this.params.attr.noAutoLoad) {
