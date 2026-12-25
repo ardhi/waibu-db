@@ -48,7 +48,7 @@ async function echartsBar () {
           const keyName = remote.key.name ?? remote.filter.group
           const keyValue = remote.key.value ?? keyName + _.upperFirst(agg)
           const recs = await wmpa.fetchApi(remote.url, { fetching: false, headers: { 'X-Fmt': 'true' } }, remote.filter)
-          const data = recs.map(r => ({ name: _.get(r, '_fmt.' + keyName) ?? r[keyName], value: r[keyValue], fvalue: _.get(r, '_fmt.' + keyValue) }))
+          const data = wbs.formatForSeries(recs, keyName, keyValue)
           this.chart.hideLoading()
           let smooth = false
           let style = params.style ?? '${style}'
@@ -66,7 +66,7 @@ async function echartsBar () {
         `async loadStatic (input, params = {}) {
           const { keyName, keyValue } = params
           const textColor = getComputedStyle(document.body).color
-          const data = input.map(r => ({ name: _.get(r, '_fmt.' + keyName) ?? r[keyName], value: r[keyValue], fvalue: _.get(r, '_fmt.' + keyValue) }))
+          const data = wbs.formatForSeries(input, keyName, keyValue)
           let smooth = false
           let style = params.style ?? '${style}'
           if (style === 'lineSmooth') {
