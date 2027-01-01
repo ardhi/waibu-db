@@ -54,7 +54,7 @@ async function query () {
         `
       }
       return `
-        <c:${container} trigger-color="secondary" trigger-icon="${icon}" trigger-on-end t:title="queryBuilder" x-ref="query" x-data="{
+        <c:${container} ${container === 'drawer' ? 'divider' : ''} trigger-color="secondary" trigger-icon="${icon}" trigger-on-end t:title="queryBuilder" x-ref="query" x-data="{
           fields: ${jsonStringify(fields, true)},
           builder: '',
           selected: [],
@@ -119,16 +119,20 @@ async function query () {
           const watcher = ['selected', ...ops, ...vals, ...vals2].join(',')
           $watch(watcher, v => rebuild())
         " ${this.params.attr.modal ? '' : 'style="width:600px;"'}>
-          <c:grid-row>
-            <c:grid-col col="12">
-              <c:form-textarea x-model="builder" readonly rows="4"/>
-            </c:grid-col>
-            ${columns.join('\n')}
-          </c:grid-row>
-          <c:div flex="justify-content:end" margin="top:3">
-            <c:btn color="secondary" t:content="close" dismiss="${container}" />
-            ${applyBtn}
-            <c:btn color="primary" t:content="submitQuery" margin="start-2" @click="submit(true)" />
+          <c:div>
+            <c:grid-row gutter="all:2">
+              <c:grid-col col="12">
+                <c:form-textarea x-model="builder" readonly rows="4"/>
+              </c:grid-col>
+              ${columns.join('\n')}
+            </c:grid-row>
+          </c:div>
+          <c:div padding="top:4" position="type:sticky-bottom" style="background-color:var(--bs-offcanvas-bg);">
+            <c:div flex="justify-content:end">
+              <c:btn color="secondary" t:content="close" dismiss="${container}" />
+              ${applyBtn}
+              <c:btn color="primary" t:content="submitQuery" margin="start-2" @click="submit(true)" />
+            </c:div>
           </c:div>
         </c:${container}>
       `
@@ -164,15 +168,15 @@ async function query () {
         models.push(`${f}Op: 'eq'`, `${f}Val: ''`, `${f}Val2: ''`)
         const label = this.component.req.t(get(schema, `view.label.${f}`, `field.${f}`))
         const items = [`
-          <c:grid-col col="4-md" flex="align-items:center">
+          <c:grid-col col="4-md 6-sm" flex="align-items:center">
             <c:form-check x-model="selected" t:label="${label}" value="${f}" />
           </c:grid-col>
-          <c:grid-col col="2-md">
+          <c:grid-col col="2-md 6-sm">
             <c:form-select x-model="${f}Op">
               ${sels.join('\n')}
             </c:form-select>
           </c:grid-col>
-          <c:grid-col col="6-md">
+          <c:grid-col col="6-md 12-sm">
             <c:grid-row gutter="1"><c:grid-col>`]
         if (prop.type === 'datetime') {
           items.push(`<c:form-datetime x-model="${f}Val" />`)
